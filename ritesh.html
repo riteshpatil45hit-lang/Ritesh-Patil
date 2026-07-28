@@ -1,79 +1,77 @@
 <html>
-  <head>
-      <title>ID Card</title>
-      <style>
-         form{
-            margin:500px;
-            padding:0px;
-            text-align:center;
-            background-color:white;
-            border:solid;
-         }
-         input{
-            margin:10px;
-            padding:10px;
-         }
-         select{
-            margin:10px;
-            padding:10px;
-            background-color:blue;
-         }
-         p{
-          text-align:center;
-          color:blue;
-         }
-      </style>
-  </head>
-  <body>
-      <div>
-          <form>
-              <h4>STUDENT ID CARD</h4>
+<head>
+    <title>Student Event Registration</title>
 
-              <input id="name" type="text" placeholder="enter name"><br>
-              <input id="rollno" type="number" placeholder="enter roll no"><br>
-              <input id="email" type="email" placeholder="enter email"><br>  
+    <style>
+        body {
+            text-align: center;
+            background-color: lightgray;
+        }
 
-              <select id="skill">
-                 <option value="">Select Skill</option>
-                 <option>Beginner</option>
-                 <option>Intermediate</option>
-                 <option>Advanced</option>
-              </select><br>
+        form {
+            background-color: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+        }
 
-              <button type="button" onclick="validateForm()">Submit</button>
-          </form>
-              <p id="message"></p>
-      </div>
-      <script>
-          function validateForm(){
+        input, select {
+            margin: 10px;
+            padding: 10px;
+            width: 250px;
+        }
+
+        button {
+            padding: 10px 30px;
+            background-color: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form onsubmit="register(event)">
+        <h2>Student Event Registration</h2>
+
+        <input type="text" id="name" placeholder="Enter Name"><br>
+
+        <input type="text" id="rollno" placeholder="Enter Roll No"><br>
+
+        <input type="email" id="email" placeholder="Enter Email"><br>
+
+        <select id="event">
+            <option value="">Select Event</option>
+            <option>Sports</option>
+            <option>Cultural</option>
+            <option>Technical</option>
+        </select><br>
+
+        <button type="submit">Register</button>
+
+        <p id="message"></p>
+    </form>
+
+    <script>
+        function register(event) {
+            event.preventDefault();
+
             let name = document.getElementById("name").value;
             let rollno = document.getElementById("rollno").value;
             let email = document.getElementById("email").value;
-            let skill = document.getElementById("skill").value;
+            let eventName = document.getElementById("event").value;
 
-            if(name=="" || rollno=="" || email=="" || skill==""){
-              alert("Please fill all fields");
-              return;
+            if (name == "" || rollno == "" || email == "" || eventName == "") {
+                document.getElementById("message").innerHTML =
+                    "Please fill all fields";
+            } 
+            else {
+                document.getElementById("message").innerHTML =
+                    "Registration Successful!";
             }
+        }
+    </script>
 
-            if(!email.includes("@")){
-              alert("Invalid Email");
-              return;
-            }
-            skillMessage(skill);
-          }
-
-          function skillMessage(skill){
-                if(skill=="Beginner"){
-                   document.getElementById("message").innerHTML="Keep Learning!";
-                }
-                else if(skill=="Intermediate"){
-                   document.getElementById("message").innerHTML="Good Progress!";
-                }
-                else{
-                   document.getElementById("message").innerHTML="Excellent Skills!";
-                }
-          }
-      </script>
-  </body>
+</body>
 </html>
