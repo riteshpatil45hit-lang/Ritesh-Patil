@@ -1,0 +1,79 @@
+<html>
+  <head>
+      <title>ID Card</title>
+      <style>
+         form{
+            margin:500px;
+            padding:0px;
+            text-align:center;
+            background-color:white;
+            border:solid;
+         }
+         input{
+            margin:10px;
+            padding:10px;
+         }
+         select{
+            margin:10px;
+            padding:10px;
+            background-color:blue;
+         }
+         p{
+          text-align:center;
+          color:blue;
+         }
+      </style>
+  </head>
+  <body>
+      <div>
+          <form>
+              <h4>STUDENT ID CARD</h4>
+
+              <input id="name" type="text" placeholder="enter name"><br>
+              <input id="rollno" type="number" placeholder="enter roll no"><br>
+              <input id="email" type="email" placeholder="enter email"><br>  
+
+              <select id="skill">
+                 <option value="">Select Skill</option>
+                 <option>Beginner</option>
+                 <option>Intermediate</option>
+                 <option>Advanced</option>
+              </select><br>
+
+              <button type="button" onclick="validateForm()">Submit</button>
+          </form>
+              <p id="message"></p>
+      </div>
+      <script>
+          function validateForm(){
+            let name = document.getElementById("name").value;
+            let rollno = document.getElementById("rollno").value;
+            let email = document.getElementById("email").value;
+            let skill = document.getElementById("skill").value;
+
+            if(name=="" || rollno=="" || email=="" || skill==""){
+              alert("Please fill all fields");
+              return;
+            }
+
+            if(!email.includes("@")){
+              alert("Invalid Email");
+              return;
+            }
+            skillMessage(skill);
+          }
+
+          function skillMessage(skill){
+                if(skill=="Beginner"){
+                   document.getElementById("message").innerHTML="Keep Learning!";
+                }
+                else if(skill=="Intermediate"){
+                   document.getElementById("message").innerHTML="Good Progress!";
+                }
+                else{
+                   document.getElementById("message").innerHTML="Excellent Skills!";
+                }
+          }
+      </script>
+  </body>
+</html>
